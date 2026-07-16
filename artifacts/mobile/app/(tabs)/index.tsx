@@ -3,12 +3,21 @@ import { View, StyleSheet } from 'react-native';
 import { SplashScreen } from '@/components/screens/SplashScreen';
 import { OnboardingScreen } from '@/components/screens/OnboardingScreen';
 import { LoginScreen } from '@/components/screens/LoginScreen';
+import { HomeScreen } from '@/components/screens/HomeScreen';
 import { OpenBankingScreen } from '@/components/screens/OpenBankingScreen';
 import { FinancialAnalysisScreen } from '@/components/screens/FinancialAnalysisScreen';
 import { PreOfferScreen } from '@/components/screens/PreOfferScreen';
 import { AuctionScreen } from '@/components/screens/AuctionScreen';
 
-type Screen = 'splash' | 'onboarding' | 'login' | 'openbanking' | 'analysis' | 'preoffer' | 'auction';
+type Screen =
+  | 'splash'
+  | 'onboarding'
+  | 'login'
+  | 'home'
+  | 'openbanking'
+  | 'analysis'
+  | 'preoffer'
+  | 'auction';
 
 export default function QeemaApp() {
   const [screen, setScreen] = useState<Screen>('splash');
@@ -22,7 +31,10 @@ export default function QeemaApp() {
         <OnboardingScreen onNext={() => setScreen('login')} />
       )}
       {screen === 'login' && (
-        <LoginScreen onNext={() => setScreen('openbanking')} />
+        <LoginScreen onNext={() => setScreen('home')} />
+      )}
+      {screen === 'home' && (
+        <HomeScreen onNegotiate={() => setScreen('openbanking')} />
       )}
       {screen === 'openbanking' && (
         <OpenBankingScreen onNext={() => setScreen('analysis')} />
@@ -34,7 +46,7 @@ export default function QeemaApp() {
         <PreOfferScreen onNext={() => setScreen('auction')} />
       )}
       {screen === 'auction' && (
-        <AuctionScreen onNext={() => setScreen('splash')} />
+        <AuctionScreen onNext={() => setScreen('home')} />
       )}
     </View>
   );
