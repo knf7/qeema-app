@@ -1,61 +1,45 @@
 /**
- * Qeema Brand Color Palette
- * Emerald green (#00C896) + Gold accents (#DCA73E) + Off-white background (#F5FAF7)
+ * Qeema Brand Color Palette — Light Theme (Trust & Security)
+ * Mint green (#10B981) + Navy (#0F172A) + Off-white (#F8FAFC)
  */
 
 const colors = {
   light: {
-    text: '#0D1F17',
-    tint: '#00C896',
-
-    // Core surfaces
-    background: '#F5FAF7',
-    foreground: '#0D1F17',
-
-    // Cards / elevated surfaces
+    // Backgrounds
+    background: '#F8FAFC',
     card: '#FFFFFF',
-    cardForeground: '#0D1F17',
+    cardForeground: '#0F172A',
 
-    // Primary - Emerald green
-    primary: '#00C896',
+    // Primary — Mint green (trust, optimism)
+    primary: '#10B981',
     primaryForeground: '#FFFFFF',
-    primaryLight: '#E0F5ED',
-    primaryDark: '#009E76',
+    primaryLight: '#D1FAE5',
+    primaryDark: '#059669',
+    primaryMid: '#34D399',
 
-    // Gold accent
-    gold: '#DCA73E',
-    goldLight: '#FBF0D4',
-    goldDark: '#B8882F',
+    // Text — Deep navy (security, institution)
+    text: '#0F172A',
+    textSecondary: '#475569',
+    textMuted: '#94A3B8',
 
-    // Dark emerald (splash, hero backgrounds)
-    darkGreen: '#0D2D1F',
-    darkGreenMid: '#0D1F17',
+    // Gold accent — only for specific highlights
+    gold: '#F59E0B',
+    goldLight: '#FEF3C7',
+    goldDark: '#D97706',
 
-    // Secondary
-    secondary: '#E8F5EF',
-    secondaryForeground: '#0D2D1F',
-
-    // Muted
-    muted: '#EDF7F2',
-    mutedForeground: '#6B9E87',
-
-    // Accent
-    accent: '#E0F5ED',
-    accentForeground: '#0D2D1F',
-
-    // Destructive
-    destructive: '#EF4444',
-    destructiveForeground: '#FFFFFF',
-
-    // Borders and inputs
-    border: '#D4EDE2',
-    input: '#D4EDE2',
+    // Surfaces
+    surface: '#F1F5F9',
+    surfaceBorder: '#E2E8F0',
+    border: '#E2E8F0',
 
     // Status
-    success: '#00C896',
-    warning: '#DCA73E',
+    success: '#10B981',
+    warning: '#F59E0B',
     error: '#EF4444',
-    info: '#3B9EDB',
+    info: '#3B82F6',
+
+    // Tint (for icon tabs etc)
+    tint: '#10B981',
   },
   radius: 20,
 };

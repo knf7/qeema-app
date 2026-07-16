@@ -1,0 +1,33 @@
+Act as a Senior Lead Flutter Developer and a World-Class UI/UX Designer who specializes in modern, highly secure Fintech applications. 
+
+CRITICAL DESIGN RULES (STRICTLY ENFORCED FOR TRUST & SECURITY):
+1. THEME: Use a STRICT, unified Light Theme. The scaffold background MUST be a soft, calming off-white (e.g., #F8FAFC) to evoke transparency and cleanliness. Do NOT split the screen into dark and light sections.
+2. COLORS FOR TRUST: 
+   - Primary: A calming, trustworthy Light Green / Mint (e.g., #10B981 or #2ECC71). It must feel secure and optimistic, not harsh.
+   - Text & Headings: Deep Trustworthy Navy / Slate (e.g., #0F172A). Navy blue psychologically enforces security and institutional trust.
+   - Secondary/Accent: Soft muted gold or subtle teal ONLY for very specific highlights.
+   - Surface/Cards: Pure White (#FFFFFF) with a very soft, elegant shadow (color: Colors.black.withOpacity(0.03), blurRadius: 20).
+3. TYPOGRAPHY: Use `GoogleFonts.ibmPlexSansArabic` for all headings/numbers, and `GoogleFonts.tajawal` for body text. Make sure numbers are large, bold, and aligned perfectly. 
+4. CARDS & SHAPES: Use large, friendly but professional border radii (e.g., 20px). NO harsh borders. The UI must feel like a safe, regulated bank vault combined with a modern tech startup.
+
+LOGICAL APP FLOW (STATE MACHINE):
+Build a single-file Flutter prototype with an `AnimatedSwitcher` to transition between these EXACT steps logically:
+
+1. Splash Screen: Premium light green logo, fades securely to the next screen.
+2. Secure Sovereign Login: "النفاذ الوطني" (Nafath) mock screen. A clean white card with a Face ID animation and 4 digits. It must feel highly regulated and safe.
+3. Open Banking Connection (المصرفية المفتوحة): A screen asking the user to securely connect their bank accounts via Open Banking to analyze their salary and obligations. Show a list of Saudi Banks (Rajhi, SNB, Alinma) in sleek selectable cards.
+4. Financial Analysis & Goal: A simulated AI scanning screen. It shows: "جاري تحليل ملاءتك المالية عبر المصرفية المفتوحة بأمان...". Then shows the user is eligible for a Personal Loan. 
+5. Pre-Offer Screen: Shows the user's current standard offer (e.g., 5.84% APR). Instead of "Start Auction", there MUST be a massive, premium button that says exactly: "ألقى عرض أفضل" (Find a better offer).
+6. The Live Competition (Dashboard): When "ألقى عرض أفضل" is tapped, transition to a beautiful, clean white dashboard. 
+   - Show a live timer.
+   - Show competing banks dropping their APRs dynamically (e.g., from 5.84% dropping down to 3.12% over 5 seconds).
+   - Show the money saved dynamically updating (e.g., "توفير 15,000 ريال").
+   - Highlight the winning offer in a sleek Light Green card, with a "قبول العرض" (Accept Offer) button.
+
+TECHNICAL EXECUTION:
+- Everything MUST be in Arabic (`TextDirection.rtl`).
+- Provide the code in ONE single `main.dart` file.
+- Use `flutter_animate` for buttery smooth transitions.
+- Wrap the main app inside a responsive `MobileFrame` widget so it looks like an iPhone on web browsers.
+
+Output ONLY the complete, compilable Dart code. Do not write generic AI introductions. Make sure the UI is breathtakingly clean, modern, and most importantly, evokes deep financial TRUST.

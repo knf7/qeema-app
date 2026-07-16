@@ -6,12 +6,17 @@ import { KeyboardProvider } from 'react-native-keyboard-controller';
 import { SafeAreaProvider } from 'react-native-safe-area-context';
 import { ErrorBoundary } from '@/components/ErrorBoundary';
 import {
-  Cairo_400Regular,
-  Cairo_600SemiBold,
-  Cairo_700Bold,
-  Cairo_800ExtraBold,
-  useFonts,
-} from '@expo-google-fonts/cairo';
+  IBMPlexSansArabic_400Regular,
+  IBMPlexSansArabic_600SemiBold,
+  IBMPlexSansArabic_700Bold,
+  useFonts as useIBMFonts,
+} from '@expo-google-fonts/ibm-plex-sans-arabic';
+import {
+  Tajawal_400Regular,
+  Tajawal_500Medium,
+  Tajawal_700Bold,
+  useFonts as useTajawalFonts,
+} from '@expo-google-fonts/tajawal';
 import { Stack } from 'expo-router';
 import * as SplashScreen from 'expo-splash-screen';
 
@@ -31,12 +36,19 @@ function RootLayoutNav() {
 }
 
 export default function RootLayout() {
-  const [fontsLoaded, fontError] = useFonts({
-    Cairo_400Regular,
-    Cairo_600SemiBold,
-    Cairo_700Bold,
-    Cairo_800ExtraBold,
+  const [ibmLoaded, ibmError] = useIBMFonts({
+    IBMPlexSansArabic_400Regular,
+    IBMPlexSansArabic_600SemiBold,
+    IBMPlexSansArabic_700Bold,
   });
+  const [tajawalLoaded, tajawalError] = useTajawalFonts({
+    Tajawal_400Regular,
+    Tajawal_500Medium,
+    Tajawal_700Bold,
+  });
+
+  const fontsLoaded = ibmLoaded && tajawalLoaded;
+  const fontError = ibmError || tajawalError;
 
   useEffect(() => {
     if (fontsLoaded || fontError) {

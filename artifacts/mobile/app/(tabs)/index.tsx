@@ -4,9 +4,11 @@ import { SplashScreen } from '@/components/screens/SplashScreen';
 import { OnboardingScreen } from '@/components/screens/OnboardingScreen';
 import { LoginScreen } from '@/components/screens/LoginScreen';
 import { OpenBankingScreen } from '@/components/screens/OpenBankingScreen';
+import { FinancialAnalysisScreen } from '@/components/screens/FinancialAnalysisScreen';
+import { PreOfferScreen } from '@/components/screens/PreOfferScreen';
 import { AuctionScreen } from '@/components/screens/AuctionScreen';
 
-type Screen = 'splash' | 'onboarding' | 'login' | 'openbanking' | 'auction';
+type Screen = 'splash' | 'onboarding' | 'login' | 'openbanking' | 'analysis' | 'preoffer' | 'auction';
 
 export default function QeemaApp() {
   const [screen, setScreen] = useState<Screen>('splash');
@@ -23,7 +25,13 @@ export default function QeemaApp() {
         <LoginScreen onNext={() => setScreen('openbanking')} />
       )}
       {screen === 'openbanking' && (
-        <OpenBankingScreen onNext={() => setScreen('auction')} />
+        <OpenBankingScreen onNext={() => setScreen('analysis')} />
+      )}
+      {screen === 'analysis' && (
+        <FinancialAnalysisScreen onNext={() => setScreen('preoffer')} />
+      )}
+      {screen === 'preoffer' && (
+        <PreOfferScreen onNext={() => setScreen('auction')} />
       )}
       {screen === 'auction' && (
         <AuctionScreen onNext={() => setScreen('splash')} />
@@ -33,5 +41,5 @@ export default function QeemaApp() {
 }
 
 const styles = StyleSheet.create({
-  container: { flex: 1, backgroundColor: '#F5FAF7' },
+  container: { flex: 1, backgroundColor: '#F8FAFC' },
 });

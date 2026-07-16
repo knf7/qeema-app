@@ -12,34 +12,32 @@ import Animated, {
 import { LinearGradient } from 'expo-linear-gradient';
 import { useSafeAreaInsets } from 'react-native-safe-area-context';
 
-interface Props {
-  onNext: () => void;
-}
+interface Props { onNext: () => void }
 
 const { width } = Dimensions.get('window');
 
 export function SplashScreen({ onNext }: Props) {
   const insets = useSafeAreaInsets();
 
-  const logoScale = useSharedValue(0.4);
+  const logoScale = useSharedValue(0.5);
   const logoOpacity = useSharedValue(0);
-  const ringScale = useSharedValue(0.6);
-  const ringOpacity = useSharedValue(0);
-  const ring2Scale = useSharedValue(0.6);
+  const ring1Scale = useSharedValue(0.8);
+  const ring1Opacity = useSharedValue(0);
+  const ring2Scale = useSharedValue(0.8);
   const ring2Opacity = useSharedValue(0);
   const nameOpacity = useSharedValue(0);
-  const nameTranslateY = useSharedValue(20);
+  const nameY = useSharedValue(16);
   const taglineOpacity = useSharedValue(0);
   const bottomOpacity = useSharedValue(0);
-  const glowOpacity = useSharedValue(0);
+  const glowOpacity = useSharedValue(0.3);
 
   const logoStyle = useAnimatedStyle(() => ({
     transform: [{ scale: logoScale.value }],
     opacity: logoOpacity.value,
   }));
-  const ringStyle = useAnimatedStyle(() => ({
-    transform: [{ scale: ringScale.value }],
-    opacity: ringOpacity.value,
+  const ring1Style = useAnimatedStyle(() => ({
+    transform: [{ scale: ring1Scale.value }],
+    opacity: ring1Opacity.value,
   }));
   const ring2Style = useAnimatedStyle(() => ({
     transform: [{ scale: ring2Scale.value }],
@@ -47,84 +45,79 @@ export function SplashScreen({ onNext }: Props) {
   }));
   const nameStyle = useAnimatedStyle(() => ({
     opacity: nameOpacity.value,
-    transform: [{ translateY: nameTranslateY.value }],
+    transform: [{ translateY: nameY.value }],
   }));
   const taglineStyle = useAnimatedStyle(() => ({ opacity: taglineOpacity.value }));
   const bottomStyle = useAnimatedStyle(() => ({ opacity: bottomOpacity.value }));
   const glowStyle = useAnimatedStyle(() => ({ opacity: glowOpacity.value }));
 
   useEffect(() => {
-    // Logo entrance
-    logoScale.value = withTiming(1, { duration: 700, easing: Easing.out(Easing.back(1.4)) });
+    logoScale.value = withTiming(1, { duration: 700, easing: Easing.out(Easing.back(1.3)) });
     logoOpacity.value = withTiming(1, { duration: 500 });
 
-    // Glow pulse
-    glowOpacity.value = withDelay(300, withRepeat(
+    glowOpacity.value = withRepeat(
       withSequence(
-        withTiming(0.6, { duration: 800 }),
-        withTiming(0.2, { duration: 800 }),
+        withTiming(0.5, { duration: 900 }),
+        withTiming(0.2, { duration: 900 }),
       ), -1, true
-    ));
+    );
 
-    // Rings expand out
-    ringScale.value = withDelay(200, withTiming(1.5, { duration: 1200, easing: Easing.out(Easing.ease) }));
-    ringOpacity.value = withDelay(200, withSequence(
-      withTiming(0.4, { duration: 400 }),
-      withTiming(0, { duration: 800 }),
+    ring1Scale.value = withDelay(200, withTiming(1.7, { duration: 1200, easing: Easing.out(Easing.ease) }));
+    ring1Opacity.value = withDelay(200, withSequence(
+      withTiming(0.35, { duration: 350 }),
+      withTiming(0, { duration: 850 }),
     ));
-    ring2Scale.value = withDelay(400, withTiming(2.0, { duration: 1400, easing: Easing.out(Easing.ease) }));
-    ring2Opacity.value = withDelay(400, withSequence(
-      withTiming(0.2, { duration: 400 }),
+    ring2Scale.value = withDelay(450, withTiming(2.3, { duration: 1300, easing: Easing.out(Easing.ease) }));
+    ring2Opacity.value = withDelay(450, withSequence(
+      withTiming(0.2, { duration: 350 }),
       withTiming(0, { duration: 900 }),
     ));
 
-    // App name
-    nameOpacity.value = withDelay(550, withTiming(1, { duration: 600 }));
-    nameTranslateY.value = withDelay(550, withTiming(0, { duration: 600, easing: Easing.out(Easing.ease) }));
+    nameOpacity.value = withDelay(600, withTiming(1, { duration: 600 }));
+    nameY.value = withDelay(600, withTiming(0, { duration: 600, easing: Easing.out(Easing.ease) }));
+    taglineOpacity.value = withDelay(1000, withTiming(1, { duration: 600 }));
+    bottomOpacity.value = withDelay(1300, withTiming(1, { duration: 600 }));
 
-    // Tagline
-    taglineOpacity.value = withDelay(950, withTiming(1, { duration: 600 }));
-
-    // Bottom badge
-    bottomOpacity.value = withDelay(1200, withTiming(1, { duration: 600 }));
-
-    const timer = setTimeout(onNext, 3000);
-    return () => clearTimeout(timer);
+    const t = setTimeout(onNext, 3200);
+    return () => clearTimeout(t);
   }, []);
 
   return (
-    <LinearGradient
-      colors={['#071810', '#0D2D1F', '#0A3D28']}
-      style={[
-        styles.container,
-        { paddingTop: Platform.OS === 'web' ? 67 : insets.top, paddingBottom: Platform.OS === 'web' ? 34 : insets.bottom },
-      ]}
-    >
-      {/* Background decorative elements */}
-      <View style={styles.bgCircle1} />
-      <View style={styles.bgCircle2} />
+    <View style={[styles.container, {
+      paddingTop: Platform.OS === 'web' ? 67 : insets.top,
+      paddingBottom: Platform.OS === 'web' ? 34 : insets.bottom,
+    }]}>
+      {/* Subtle background gradient */}
+      <LinearGradient
+        colors={['#F0FDF4', '#F8FAFC', '#ECFDF5']}
+        style={StyleSheet.absoluteFill}
+      />
+
+      {/* Decorative blobs */}
+      <View style={styles.blob1} />
+      <View style={styles.blob2} />
 
       <View style={styles.content}>
-        {/* Pulsing glow behind logo */}
+        {/* Glow */}
         <Animated.View style={[styles.glow, glowStyle]} />
 
-        {/* Expanding rings */}
-        <Animated.View style={[styles.ring, ringStyle]} />
+        {/* Rings */}
+        <Animated.View style={[styles.ring, ring1Style]} />
         <Animated.View style={[styles.ring, ring2Style]} />
 
         {/* Logo */}
         <Animated.View style={[styles.logoWrapper, logoStyle]}>
           <LinearGradient
-            colors={['#F0C040', '#DCA73E', '#C8922A']}
+            colors={['#34D399', '#10B981', '#059669']}
             start={{ x: 0, y: 0 }}
             end={{ x: 1, y: 1 }}
-            style={styles.logoGradient}
+            style={styles.logoGrad}
           >
             <Text style={styles.logoLetter}>ق</Text>
           </LinearGradient>
         </Animated.View>
 
-        {/* App name */}
+        {/* Name */}
         <Animated.View style={[styles.nameBlock, nameStyle]}>
           <Text style={styles.appName}>قيمة</Text>
           <View style={styles.nameDivider} />
@@ -137,73 +130,56 @@ export function SplashScreen({ onNext }: Props) {
       </View>
 
       {/* Bottom */}
-      <Animated.View style={[styles.bottomArea, bottomStyle]}>
-        <View style={styles.dotRow}>
-          <View style={[styles.dot, styles.dotActive]} />
-          <View style={styles.dot} />
-          <View style={styles.dot} />
+      <Animated.View style={[styles.bottom, bottomStyle]}>
+        <View style={styles.trustBadge}>
+          <Text style={styles.trustText}>🔒  مشفّر بالكامل · مرخّص من ساما</Text>
         </View>
-        <Text style={styles.bottomText}>خدمات مصرفية مفتوحة · مشفّرة بالكامل</Text>
       </Animated.View>
-    </LinearGradient>
+    </View>
   );
 }
 
 const styles = StyleSheet.create({
-  container: { flex: 1, alignItems: 'center', justifyContent: 'center' },
-  bgCircle1: {
-    position: 'absolute', width: 500, height: 500, borderRadius: 250,
-    backgroundColor: 'rgba(0,200,150,0.05)', top: -150, right: -150,
+  container: { flex: 1, alignItems: 'center', justifyContent: 'center', backgroundColor: '#F8FAFC' },
+  blob1: {
+    position: 'absolute', width: 400, height: 400, borderRadius: 200,
+    backgroundColor: 'rgba(16,185,129,0.07)', top: -120, right: -120,
   },
-  bgCircle2: {
-    position: 'absolute', width: 350, height: 350, borderRadius: 175,
-    backgroundColor: 'rgba(220,167,62,0.04)', bottom: -100, left: -100,
+  blob2: {
+    position: 'absolute', width: 300, height: 300, borderRadius: 150,
+    backgroundColor: 'rgba(245,158,11,0.05)', bottom: -80, left: -80,
   },
   content: { alignItems: 'center' },
   glow: {
-    position: 'absolute', width: 180, height: 180, borderRadius: 90,
-    backgroundColor: '#DCA73E',
-    shadowColor: '#DCA73E', shadowOffset: { width: 0, height: 0 },
+    position: 'absolute', width: 160, height: 160, borderRadius: 80,
+    backgroundColor: '#10B981',
+    shadowColor: '#10B981', shadowOffset: { width: 0, height: 0 },
     shadowOpacity: 1, shadowRadius: 60, elevation: 0,
   },
   ring: {
-    position: 'absolute', width: 150, height: 150, borderRadius: 75,
-    borderWidth: 1.5, borderColor: 'rgba(220,167,62,0.5)',
+    position: 'absolute', width: 130, height: 130, borderRadius: 65,
+    borderWidth: 1.5, borderColor: 'rgba(16,185,129,0.4)',
   },
   logoWrapper: {
-    width: 120, height: 120, borderRadius: 60,
-    shadowColor: '#DCA73E', shadowOffset: { width: 0, height: 12 },
-    shadowOpacity: 0.5, shadowRadius: 24, elevation: 16,
-    marginBottom: 36,
+    width: 110, height: 110, borderRadius: 55,
+    shadowColor: '#10B981', shadowOffset: { width: 0, height: 12 },
+    shadowOpacity: 0.3, shadowRadius: 24, elevation: 14,
+    marginBottom: 32,
   },
-  logoGradient: {
-    width: 120, height: 120, borderRadius: 60,
+  logoGrad: {
+    width: 110, height: 110, borderRadius: 55,
     alignItems: 'center', justifyContent: 'center',
   },
-  logoLetter: {
-    fontSize: 54, fontFamily: 'Cairo_700Bold', color: '#071810',
-    textAlign: 'center', lineHeight: 68,
+  logoLetter: { fontSize: 50, fontFamily: 'IBMPlexSansArabic_700Bold', color: '#FFFFFF', lineHeight: 64, textAlign: 'center' },
+  nameBlock: { alignItems: 'center', marginBottom: 12 },
+  appName: { fontSize: 48, fontFamily: 'IBMPlexSansArabic_700Bold', color: '#0F172A', letterSpacing: 4, textAlign: 'center' },
+  nameDivider: { width: 44, height: 2.5, backgroundColor: '#10B981', borderRadius: 2, marginTop: 10 },
+  tagline: { fontSize: 14, fontFamily: 'Tajawal_400Regular', color: '#64748B', textAlign: 'center', letterSpacing: 0.3, marginTop: 4 },
+  bottom: { position: 'absolute', bottom: 60, alignItems: 'center' },
+  trustBadge: {
+    backgroundColor: 'rgba(16,185,129,0.08)', borderRadius: 24,
+    paddingHorizontal: 18, paddingVertical: 9,
+    borderWidth: 1, borderColor: 'rgba(16,185,129,0.15)',
   },
-  nameBlock: { alignItems: 'center', marginBottom: 14 },
-  appName: {
-    fontSize: 52, fontFamily: 'Cairo_700Bold', color: '#FFFFFF',
-    letterSpacing: 6, textAlign: 'center',
-  },
-  nameDivider: {
-    width: 50, height: 2, backgroundColor: '#DCA73E',
-    borderRadius: 1, marginTop: 10,
-  },
-  tagline: {
-    fontSize: 15, fontFamily: 'Cairo_400Regular',
-    color: 'rgba(255,255,255,0.55)', textAlign: 'center',
-    letterSpacing: 0.5, marginTop: 6,
-  },
-  bottomArea: { position: 'absolute', bottom: 80, alignItems: 'center', gap: 12 },
-  dotRow: { flexDirection: 'row', gap: 8 },
-  dot: { width: 6, height: 6, borderRadius: 3, backgroundColor: 'rgba(255,255,255,0.2)' },
-  dotActive: { backgroundColor: '#DCA73E', width: 20, borderRadius: 3 },
-  bottomText: {
-    fontSize: 11, fontFamily: 'Cairo_400Regular',
-    color: 'rgba(255,255,255,0.3)', textAlign: 'center', letterSpacing: 0.3,
-  },
+  trustText: { fontFamily: 'Tajawal_400Regular', fontSize: 12, color: '#10B981', textAlign: 'center' },
 });
