@@ -1,5 +1,11 @@
 import React, { useState } from 'react';
-import { View, StyleSheet } from 'react-native';
+import { StyleSheet } from 'react-native';
+import Animated, {
+  FadeIn,
+  FadeOut,
+  SlideInRight,
+  SlideOutLeft,
+} from 'react-native-reanimated';
 import { SplashScreen } from '@/components/screens/SplashScreen';
 import { OnboardingScreen } from '@/components/screens/OnboardingScreen';
 import { LoginScreen } from '@/components/screens/LoginScreen';
@@ -19,39 +25,111 @@ type Screen =
   | 'preoffer'
   | 'auction';
 
+// Splash gets a slow fade (first boot). All others slide in from the right.
+const entering = (s: Screen) =>
+  s === 'splash'
+    ? FadeIn.duration(700)
+    : SlideInRight.springify().damping(24).stiffness(180);
+
+// Old screen: quick fade out (feels like it's being pushed away)
+const exiting = FadeOut.duration(180);
+
 export default function QeemaApp() {
   const [screen, setScreen] = useState<Screen>('splash');
 
   return (
-    <View style={styles.container}>
+    <Animated.View style={styles.root}>
       {screen === 'splash' && (
-        <SplashScreen onNext={() => setScreen('onboarding')} />
+        <Animated.View
+          key="splash"
+          entering={entering('splash')}
+          exiting={exiting}
+          style={StyleSheet.absoluteFill}
+        >
+          <SplashScreen onNext={() => setScreen('onboarding')} />
+        </Animated.View>
       )}
+
       {screen === 'onboarding' && (
-        <OnboardingScreen onNext={() => setScreen('login')} />
+        <Animated.View
+          key="onboarding"
+          entering={entering('onboarding')}
+          exiting={exiting}
+          style={StyleSheet.absoluteFill}
+        >
+          <OnboardingScreen onNext={() => setScreen('login')} />
+        </Animated.View>
       )}
+
       {screen === 'login' && (
-        <LoginScreen onNext={() => setScreen('home')} />
+        <Animated.View
+          key="login"
+          entering={entering('login')}
+          exiting={exiting}
+          style={StyleSheet.absoluteFill}
+        >
+          <LoginScreen onNext={() => setScreen('home')} />
+        </Animated.View>
       )}
+
       {screen === 'home' && (
-        <HomeScreen onNegotiate={() => setScreen('openbanking')} />
+        <Animated.View
+          key="home"
+          entering={entering('home')}
+          exiting={exiting}
+          style={StyleSheet.absoluteFill}
+        >
+          <HomeScreen onNegotiate={() => setScreen('openbanking')} />
+        </Animated.View>
       )}
+
       {screen === 'openbanking' && (
-        <OpenBankingScreen onNext={() => setScreen('analysis')} />
+        <Animated.View
+          key="openbanking"
+          entering={entering('openbanking')}
+          exiting={exiting}
+          style={StyleSheet.absoluteFill}
+        >
+          <OpenBankingScreen onNext={() => setScreen('analysis')} />
+        </Animated.View>
       )}
+
       {screen === 'analysis' && (
-        <FinancialAnalysisScreen onNext={() => setScreen('preoffer')} />
+        <Animated.View
+          key="analysis"
+          entering={entering('analysis')}
+          exiting={exiting}
+          style={StyleSheet.absoluteFill}
+        >
+          <FinancialAnalysisScreen onNext={() => setScreen('preoffer')} />
+        </Animated.View>
       )}
+
       {screen === 'preoffer' && (
-        <PreOfferScreen onNext={() => setScreen('auction')} />
+        <Animated.View
+          key="preoffer"
+          entering={entering('preoffer')}
+          exiting={exiting}
+          style={StyleSheet.absoluteFill}
+        >
+          <PreOfferScreen onNext={() => setScreen('auction')} />
+        </Animated.View>
       )}
+
       {screen === 'auction' && (
-        <AuctionScreen onNext={() => setScreen('home')} />
+        <Animated.View
+          key="auction"
+          entering={entering('auction')}
+          exiting={exiting}
+          style={StyleSheet.absoluteFill}
+        >
+          <AuctionScreen onNext={() => setScreen('home')} />
+        </Animated.View>
       )}
-    </View>
+    </Animated.View>
   );
 }
 
 const styles = StyleSheet.create({
-  container: { flex: 1, backgroundColor: '#F8FAFC' },
+  root: { flex: 1, backgroundColor: '#F8FAFC' },
 });

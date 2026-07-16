@@ -56,7 +56,6 @@ export function OnboardingScreen({ onNext }: Props) {
 
   return (
     <Animated.View
-      entering={FadeIn.duration(400)}
       style={[styles.container, {
         paddingTop: Platform.OS === 'web' ? 67 : insets.top,
         paddingBottom: Platform.OS === 'web' ? 34 : insets.bottom,
