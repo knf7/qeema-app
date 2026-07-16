@@ -132,7 +132,7 @@ export function SplashScreen({ onNext }: Props) {
       {/* Bottom */}
       <Animated.View style={[styles.bottom, bottomStyle]}>
         <View style={styles.trustBadge}>
-          <Text style={styles.trustText}>🔒  مشفّر بالكامل · مرخّص من ساما</Text>
+          <Text style={styles.trustText}>مشفّر بالكامل · مرخّص من ساما</Text>
         </View>
       </Animated.View>
     </View>

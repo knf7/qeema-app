@@ -154,7 +154,7 @@ export function FinancialAnalysisScreen({ onNext }: Props) {
               </LinearGradient>
             </View>
 
-            <Text style={styles.resultTitle}>ملاءة ممتازة! 🎉</Text>
+            <Text style={styles.resultTitle}>ملاءة ممتازة</Text>
             <Text style={styles.resultSub}>أنت مؤهّل للحصول على قرض شخصي</Text>
 
             {/* Eligibility pills */}

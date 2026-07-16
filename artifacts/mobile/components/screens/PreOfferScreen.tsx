@@ -132,7 +132,7 @@ export function PreOfferScreen({ onNext }: Props) {
           </Text>
           <Text style={styles.savingsSub}>مقارنةً بالعرض القياسي الحالي</Text>
         </View>
-        <Text style={styles.savingsArrow}>→</Text>
+        <Feather name="chevron-left" size={18} color="#10B981" />
       </Animated.View>
 
       {/* The BIG CTA */}

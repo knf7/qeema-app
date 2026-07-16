@@ -86,7 +86,7 @@ export function LoginScreen({ onNext }: Props) {
       {/* Header */}
       <View style={styles.header}>
         <View style={styles.nafathBadge}>
-          <Text style={styles.nafathBadgeText}>🇸🇦  النفاذ الوطني</Text>
+          <Text style={styles.nafathBadgeText}>النفاذ الوطني</Text>
         </View>
         <Text style={styles.headerTitle}>تسجيل الدخول الآمن</Text>
         <Text style={styles.headerSub}>اعتمد هويتك عبر النفاذ الوطني للمتابعة</Text>

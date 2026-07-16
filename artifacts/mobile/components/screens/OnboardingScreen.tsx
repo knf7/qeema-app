@@ -6,6 +6,7 @@ import {
 import Animated, { FadeIn } from 'react-native-reanimated';
 import { LinearGradient } from 'expo-linear-gradient';
 import { useSafeAreaInsets } from 'react-native-safe-area-context';
+import { Feather } from '@expo/vector-icons';
 
 interface Props { onNext: () => void }
 
@@ -14,7 +15,7 @@ const { width } = Dimensions.get('window');
 const slides = [
   {
     id: '1',
-    emoji: '🏦',
+    icon: 'link' as const,
     title: 'المصرفية المفتوحة',
     subtitle: 'اربط حساباتك البنكية بأمان تام عبر بنية تحتية مشفّرة ومرخّصة من ساما',
     accent: '#10B981',
@@ -22,7 +23,7 @@ const slides = [
   },
   {
     id: '2',
-    emoji: '⚡',
+    icon: 'bar-chart-2' as const,
     title: 'مزاد عكسي حقيقي',
     subtitle: 'البنوك تتنافس على تقديم أفضل نسبة فائدة لقرضك — في الوقت الفعلي',
     accent: '#3B82F6',
@@ -30,7 +31,7 @@ const slides = [
   },
   {
     id: '3',
-    emoji: '💰',
+    icon: 'trending-down' as const,
     title: 'وفّر آلاف الريالات',
     subtitle: 'قرار واحد بالمقارنة يمكن أن يوفّر لك أكثر من 15,000 ريال على مدة قرضك',
     accent: '#F59E0B',
@@ -71,10 +72,10 @@ export function OnboardingScreen({ onNext }: Props) {
         showsHorizontalScrollIndicator={false}
         renderItem={({ item }) => (
           <View style={styles.slide}>
-            <View style={[styles.emojiCircle, { backgroundColor: item.bg, borderColor: `${item.accent}22` }]}>
-              <Text style={styles.emoji}>{item.emoji}</Text>
+            <View style={[styles.iconCircle, { backgroundColor: item.bg, borderColor: `${item.accent}33` }]}>
+              <Feather name={item.icon} size={48} color={item.accent} />
             </View>
-            <Text style={[styles.title, { color: '#0F172A' }]}>{item.title}</Text>
+            <Text style={styles.title}>{item.title}</Text>
             <Text style={styles.subtitle}>{item.subtitle}</Text>
           </View>
         )}
@@ -129,7 +130,7 @@ const styles = StyleSheet.create({
     paddingHorizontal: 36,
     paddingBottom: 60,
   },
-  emojiCircle: {
+  iconCircle: {
     width: 140, height: 140, borderRadius: 70,
     alignItems: 'center', justifyContent: 'center',
     marginBottom: 36,
@@ -137,7 +138,6 @@ const styles = StyleSheet.create({
     shadowColor: '#000', shadowOffset: { width: 0, height: 8 },
     shadowOpacity: 0.06, shadowRadius: 20, elevation: 4,
   },
-  emoji: { fontSize: 60 },
   title: {
     fontFamily: 'IBMPlexSansArabic_700Bold',
     fontSize: 28, textAlign: 'center', marginBottom: 16,

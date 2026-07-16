@@ -176,7 +176,7 @@ export function AuctionScreen({ onNext }: Props) {
             <View style={styles.acceptedCheck}>
               <Feather name="check" size={44} color="#fff" />
             </View>
-            <Text style={styles.acceptedTitle}>تم قبول العرض! 🎉</Text>
+            <Text style={styles.acceptedTitle}>تم قبول العرض</Text>
             <Text style={styles.acceptedBank}>{banks.find((b) => b.id === acceptedId)?.name}</Text>
             <Text style={styles.acceptedApr}>
               {banks.find((b) => b.id === acceptedId)?.apr.toFixed(2)}٪ APR
