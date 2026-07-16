@@ -1,0 +1,37 @@
+import React, { useState } from 'react';
+import { View, StyleSheet } from 'react-native';
+import { SplashScreen } from '@/components/screens/SplashScreen';
+import { OnboardingScreen } from '@/components/screens/OnboardingScreen';
+import { LoginScreen } from '@/components/screens/LoginScreen';
+import { OpenBankingScreen } from '@/components/screens/OpenBankingScreen';
+import { AuctionScreen } from '@/components/screens/AuctionScreen';
+
+type Screen = 'splash' | 'onboarding' | 'login' | 'openbanking' | 'auction';
+
+export default function QeemaApp() {
+  const [screen, setScreen] = useState<Screen>('splash');
+
+  return (
+    <View style={styles.container}>
+      {screen === 'splash' && (
+        <SplashScreen onNext={() => setScreen('onboarding')} />
+      )}
+      {screen === 'onboarding' && (
+        <OnboardingScreen onNext={() => setScreen('login')} />
+      )}
+      {screen === 'login' && (
+        <LoginScreen onNext={() => setScreen('openbanking')} />
+      )}
+      {screen === 'openbanking' && (
+        <OpenBankingScreen onNext={() => setScreen('auction')} />
+      )}
+      {screen === 'auction' && (
+        <AuctionScreen onNext={() => setScreen('splash')} />
+      )}
+    </View>
+  );
+}
+
+const styles = StyleSheet.create({
+  container: { flex: 1, backgroundColor: '#F5FAF7' },
+});

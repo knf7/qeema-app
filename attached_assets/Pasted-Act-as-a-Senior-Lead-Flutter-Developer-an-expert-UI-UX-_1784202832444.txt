@@ -1,0 +1,31 @@
+Act as a Senior Lead Flutter Developer, an expert UI/UX Designer, and a Pitch Deck Strategist who specializes in modern Fintech applications. 
+
+CRITICAL FIRST STEP:
+I have attached a PDF document containing the requirements, evaluation criteria, and core idea for a hackathon project called "Qeema". 
+1. MUST READ: Analyze the attached PDF thoroughly.
+2. Extract the core problem, the proposed solution, and the exact features the hackathon judges are looking for.
+3. Your task is to build a complete, single-file Flutter prototype that directly reflects and solves the criteria mentioned in this PDF.
+
+DESIGN INSTRUCTIONS (AVOID AI-LOOKING DESIGNS):
+1. DO NOT use generic Material UI colors (e.g., Colors.blue, Colors.red). 
+2. Use a highly curated, premium custom color palette. The background should be a subtle off-white or soft gradient (e.g., #F5FAF7), and the primary brand color should be a vibrant emerald green (#00C896) with gold accents (#DCA73E).
+3. DO NOT use the default Roboto font. Use "GoogleFonts.ibmPlexSansArabic" for headings and "GoogleFonts.tajawal" for body text.
+4. Avoid generic boxy cards. Use smooth border radii (16px to 24px), subtle drop shadows (opacity 0.04 to 0.08), and glassmorphism where appropriate.
+5. Do NOT write generic placeholder texts like "Lorem Ipsum". Use natural, human-centered Arabic copy derived EXACTLY from the value proposition in the PDF (e.g., "قوتك التفاوضية بين يديك").
+
+APP ARCHITECTURE & FLOW:
+Based on the PDF's logic, create a robust state-machine flow controller (`AnimatedSwitcher`) that handles the following screens fluidly using `flutter_animate` for buttery micro-interactions:
+
+1. Splash Screen: A premium animated logo.
+2. Onboarding: Cards explaining the core values you extracted from the PDF.
+3. Secure Login: A native-feeling identity check (e.g., Nafath with Face ID simulation).
+4. Data Connection: A screen to connect open banking data (as per the PDF's logic).
+5. Core Feature Implementation: A climactic final dashboard. For example, if the PDF talks about a "Live Reverse Auction" for loans, build a dynamic dashboard where banks lower their APR in real-time. Make sure this screen is the exact realization of the PDF's main idea.
+
+TECHNICAL REQUIREMENTS:
+- Provide the ENTIRE code in a single `main.dart` file so it can be run immediately on Flutter Web or Chrome.
+- Use `Directionality(textDirection: TextDirection.rtl)` globally since the app is in Arabic.
+- Wrap the main app inside a responsive `MobileFrame` widget so that if viewed on a desktop browser, it appears inside a sleek mobile phone casing.
+- Write clean, structured, and modular code.
+
+Do not explain what you are going to do using generic AI phrases. Just confirm you have read the PDF by summarizing its main criteria in 2 bullet points, and then output the Dart code.
