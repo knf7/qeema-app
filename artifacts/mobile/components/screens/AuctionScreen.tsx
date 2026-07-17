@@ -3,10 +3,6 @@ import {
   View, Text, StyleSheet, TouchableOpacity, Platform,
   ScrollView, Dimensions,
 } from 'react-native';
-import Animated, {
-  FadeIn, useSharedValue, useAnimatedStyle,
-  withTiming, withSequence, withSpring, Easing,
-} from 'react-native-reanimated';
 import { LinearGradient } from 'expo-linear-gradient';
 import { useSafeAreaInsets } from 'react-native-safe-area-context';
 import { Feather } from '@expo/vector-icons';
@@ -54,14 +50,6 @@ export function AuctionScreen({ onNext }: Props) {
   const timerRef = useRef<ReturnType<typeof setInterval> | null>(null);
   const bidRef = useRef<ReturnType<typeof setInterval> | null>(null);
 
-  const checkScale = useSharedValue(0.6);
-  const checkOpacity = useSharedValue(0);
-
-  const checkStyle = useAnimatedStyle(() => ({
-    transform: [{ scale: checkScale.value }],
-    opacity: checkOpacity.value,
-  }));
-
   useEffect(() => {
     // Countdown
     timerRef.current = setInterval(() => {
@@ -108,8 +96,6 @@ export function AuctionScreen({ onNext }: Props) {
     clearInterval(bidRef.current!);
     setAccepted(true);
     setAcceptedId(id);
-    checkOpacity.value = withTiming(1, { duration: 400 });
-    checkScale.value = withSpring(1, { damping: 10 });
     Haptics.notificationAsync(Haptics.NotificationFeedbackType.Success);
     setTimeout(() => onNext(), 3200);
   };
@@ -121,7 +107,7 @@ export function AuctionScreen({ onNext }: Props) {
   const timerColor = timeLeft > 20 ? '#10B981' : timeLeft > 8 ? '#F59E0B' : '#EF4444';
 
   return (
-    <Animated.View
+    <View
       style={[styles.container, {
         paddingTop: Platform.OS === 'web' ? 67 : insets.top,
         paddingBottom: Platform.OS === 'web' ? 34 : insets.bottom,
@@ -170,7 +156,7 @@ export function AuctionScreen({ onNext }: Props) {
 
       {/* Accepted overlay */}
       {accepted && (
-        <Animated.View style={[styles.acceptedOverlay, checkStyle]}>
+        <View style={styles.acceptedOverlay}>
           <LinearGradient colors={['#34D399', '#10B981', '#059669']} style={styles.acceptedContent}>
             <View style={styles.acceptedCheck}>
               <Feather name="check" size={44} color="#fff" />
@@ -187,7 +173,7 @@ export function AuctionScreen({ onNext }: Props) {
               </Text>
             </View>
           </LinearGradient>
-        </Animated.View>
+        </View>
       )}
 
       <ScrollView style={styles.scroll} contentContainerStyle={styles.scrollContent} showsVerticalScrollIndicator={false}>
@@ -238,7 +224,7 @@ export function AuctionScreen({ onNext }: Props) {
 
         <View style={{ height: 20 }} />
       </ScrollView>
-    </Animated.View>
+    </View>
   );
 }
 
