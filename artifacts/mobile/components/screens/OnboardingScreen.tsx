@@ -1,25 +1,22 @@
-import React, { useRef, useState } from 'react';
+import React, { useState } from 'react';
 import {
-  View, Text, StyleSheet, TouchableOpacity,
-  FlatList, Dimensions, Platform,
+  View, Text, StyleSheet, TouchableOpacity, Platform,
 } from 'react-native';
-import Animated, { FadeIn } from 'react-native-reanimated';
 import { LinearGradient } from 'expo-linear-gradient';
 import { useSafeAreaInsets } from 'react-native-safe-area-context';
 import { Feather } from '@expo/vector-icons';
 
 interface Props { onNext: () => void }
 
-const { width } = Dimensions.get('window');
-
 const slides = [
   {
     id: '1',
     icon: 'link' as const,
     title: 'المصرفية المفتوحة',
-    subtitle: 'اربط حساباتك البنكية بأمان تام عبر بنية تحتية مشفّرة ومرخّصة من ساما',
+    subtitle: 'اربط حساباتك البنكية بأمان تام عبر بنية تحتية مرخّصة من ساما',
     accent: '#10B981',
     bg: '#F0FDF4',
+    border: '#BBF7D0',
   },
   {
     id: '2',
@@ -28,67 +25,58 @@ const slides = [
     subtitle: 'البنوك تتنافس على تقديم أفضل نسبة فائدة لقرضك — في الوقت الفعلي',
     accent: '#3B82F6',
     bg: '#EFF6FF',
+    border: '#BFDBFE',
   },
   {
     id: '3',
     icon: 'trending-down' as const,
     title: 'وفّر آلاف الريالات',
-    subtitle: 'قرار واحد بالمقارنة يمكن أن يوفّر لك أكثر من 15,000 ريال على مدة قرضك',
+    subtitle: 'قرار واحد بالمقارنة يمكن أن يوفّر لك أكثر من ١٥,٠٠٠ ريال على مدة قرضك',
     accent: '#F59E0B',
     bg: '#FFFBEB',
+    border: '#FDE68A',
   },
 ];
 
 export function OnboardingScreen({ onNext }: Props) {
   const insets = useSafeAreaInsets();
   const [current, setCurrent] = useState(0);
-  const flatRef = useRef<FlatList>(null);
+
+  const slide = slides[current];
 
   const goNext = () => {
     if (current < slides.length - 1) {
-      const next = current + 1;
-      flatRef.current?.scrollToIndex({ index: next, animated: true });
-      setCurrent(next);
+      setCurrent(current + 1);
     } else {
       onNext();
     }
   };
 
   return (
-    <Animated.View
+    <View
       style={[styles.container, {
         paddingTop: Platform.OS === 'web' ? 67 : insets.top,
         paddingBottom: Platform.OS === 'web' ? 34 : insets.bottom,
       }]}
     >
-      <FlatList
-        ref={flatRef}
-        data={slides}
-        keyExtractor={(i) => i.id}
-        horizontal
-        pagingEnabled
-        scrollEnabled={false}
-        showsHorizontalScrollIndicator={false}
-        renderItem={({ item }) => (
-          <View style={styles.slide}>
-            <View style={[styles.iconCircle, { backgroundColor: item.bg, borderColor: `${item.accent}33` }]}>
-              <Feather name={item.icon} size={48} color={item.accent} />
-            </View>
-            <Text style={styles.title}>{item.title}</Text>
-            <Text style={styles.subtitle}>{item.subtitle}</Text>
-          </View>
-        )}
-      />
+      {/* Slide content */}
+      <View style={styles.slideArea}>
+        <View style={[styles.iconCircle, { backgroundColor: slide.bg, borderColor: slide.border }]}>
+          <Feather name={slide.icon} size={52} color={slide.accent} />
+        </View>
+        <Text style={styles.title}>{slide.title}</Text>
+        <Text style={styles.subtitle}>{slide.subtitle}</Text>
+      </View>
 
       {/* Dots */}
       <View style={styles.dots}>
-        {slides.map((_, i) => (
+        {slides.map((s, i) => (
           <View
-            key={i}
+            key={s.id}
             style={[
               styles.dot,
               i === current && styles.dotActive,
-              i === current && { backgroundColor: slides[current].accent },
+              i === current && { backgroundColor: slide.accent },
             ]}
           />
         ))}
@@ -115,41 +103,40 @@ export function OnboardingScreen({ onNext }: Props) {
           </TouchableOpacity>
         )}
       </View>
-    </Animated.View>
+    </View>
   );
 }
 
 const styles = StyleSheet.create({
   container: { flex: 1, backgroundColor: '#F8FAFC' },
-  slide: {
-    width,
+  slideArea: {
     flex: 1,
     alignItems: 'center',
     justifyContent: 'center',
     paddingHorizontal: 36,
-    paddingBottom: 60,
+    paddingBottom: 40,
   },
   iconCircle: {
-    width: 140, height: 140, borderRadius: 70,
+    width: 148, height: 148, borderRadius: 74,
     alignItems: 'center', justifyContent: 'center',
-    marginBottom: 36,
+    marginBottom: 40,
     borderWidth: 1,
     shadowColor: '#000', shadowOffset: { width: 0, height: 8 },
     shadowOpacity: 0.06, shadowRadius: 20, elevation: 4,
   },
   title: {
     fontFamily: 'IBMPlexSansArabic_700Bold',
-    fontSize: 28, textAlign: 'center', marginBottom: 16,
+    fontSize: 30, textAlign: 'center', marginBottom: 16,
     color: '#0F172A',
   },
   subtitle: {
     fontFamily: 'Tajawal_400Regular',
     fontSize: 16, color: '#64748B',
-    textAlign: 'center', lineHeight: 26,
+    textAlign: 'center', lineHeight: 28,
   },
-  dots: { flexDirection: 'row', justifyContent: 'center', gap: 8, marginBottom: 24 },
+  dots: { flexDirection: 'row', justifyContent: 'center', gap: 8, marginBottom: 28 },
   dot: { width: 8, height: 8, borderRadius: 4, backgroundColor: '#E2E8F0' },
-  dotActive: { width: 24, borderRadius: 4 },
+  dotActive: { width: 28, borderRadius: 4 },
   actions: { paddingHorizontal: 24, paddingBottom: 12, gap: 12 },
   nextBtn: {
     borderRadius: 16,

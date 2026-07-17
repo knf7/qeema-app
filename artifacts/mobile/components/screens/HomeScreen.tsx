@@ -1,42 +1,71 @@
 import React from 'react';
 import {
   View, Text, StyleSheet, TouchableOpacity,
-  ScrollView, Platform, Dimensions,
+  ScrollView, Platform,
 } from 'react-native';
-import Animated, {
-  FadeIn, FadeInDown,
-} from 'react-native-reanimated';
 import { LinearGradient } from 'expo-linear-gradient';
 import { useSafeAreaInsets } from 'react-native-safe-area-context';
 import { Feather } from '@expo/vector-icons';
 
-interface Props {
-  onNegotiate: () => void;
+export interface Offer {
+  bank: string;
+  abbr: string;
+  color: string;
+  apr: string;
+  monthlyPayment: string;
+  savings: string;
+  status: 'active' | 'expired';
+  date: string;
 }
 
-const { width } = Dimensions.get('window');
+interface Props {
+  onNegotiate: () => void;
+  onLoanRequest: () => void;
+  onFinancialAnalysis: () => void;
+  onOffersHistory: () => void;
+  onOfferDetail: (offer: Offer) => void;
+}
 
 const QUICK_ACTIONS = [
-  { id: '1', icon: 'file-text' as const,  label: 'طلب قرض',       color: '#3B82F6', bg: '#EFF6FF' },
-  { id: '2', icon: 'pie-chart' as const,  label: 'تحليل مالي',    color: '#8B5CF6', bg: '#F5F3FF' },
-  { id: '3', icon: 'clock' as const,      label: 'سجل العروض',    color: '#F59E0B', bg: '#FFFBEB' },
-  { id: '4', icon: 'shield' as const,     label: 'حمايتي',        color: '#10B981', bg: '#ECFDF5' },
+  { id: '1', icon: 'file-text' as const, label: 'طلب قرض',    color: '#3B82F6', bg: '#EFF6FF', key: 'loan' },
+  { id: '2', icon: 'pie-chart' as const, label: 'تحليل مالي',  color: '#8B5CF6', bg: '#F5F3FF', key: 'analysis' },
+  { id: '3', icon: 'clock' as const,     label: 'سجل العروض',  color: '#F59E0B', bg: '#FFFBEB', key: 'history' },
+  { id: '4', icon: 'shield' as const,    label: 'حمايتي',       color: '#10B981', bg: '#ECFDF5', key: 'shield' },
 ];
 
-const OFFERS = [
-  { bank: 'البنك الأهلي',  abbr: 'SNB', color: '#1A3C6E', apr: '5.84٪', status: 'active' },
-  { bank: 'بنك الراجحي',  abbr: 'RJH', color: '#1B6B3A', apr: '5.20٪', status: 'expired' },
+export const RECENT_OFFERS: Offer[] = [
+  {
+    bank: 'البنك الأهلي السعودي', abbr: 'SNB', color: '#1A3C6E',
+    apr: '٣.١٢٪', monthlyPayment: '٣,٦٠٠ ر.س', savings: '١٤,٦٠٠ ر.س',
+    status: 'active', date: 'يوليو ٢٠٢٦',
+  },
+  {
+    bank: 'بنك الراجحي', abbr: 'RJH', color: '#1B6B3A',
+    apr: '٣.٤٥٪', monthlyPayment: '٣,٦٦٢ ر.س', savings: '١٢,٨٠٠ ر.س',
+    status: 'active', date: 'يوليو ٢٠٢٦',
+  },
+  {
+    bank: 'بنك الإنماء', abbr: 'ANB', color: '#005C31',
+    apr: '٣.٩٠٪', monthlyPayment: '٣,٧٤٧ ر.س', savings: '١١,٢٠٠ ر.س',
+    status: 'expired', date: 'يونيو ٢٠٢٦',
+  },
 ];
 
-export function HomeScreen({ onNegotiate }: Props) {
+export function HomeScreen({ onNegotiate, onLoanRequest, onFinancialAnalysis, onOffersHistory, onOfferDetail }: Props) {
   const insets = useSafeAreaInsets();
+
+  const handleAction = (key: string) => {
+    if (key === 'loan') onLoanRequest();
+    else if (key === 'analysis') onFinancialAnalysis();
+    else if (key === 'history') onOffersHistory();
+  };
 
   return (
     <View style={[styles.container, {
       paddingTop: Platform.OS === 'web' ? 67 : insets.top,
     }]}>
       {/* ── Top bar ── */}
-      <Animated.View entering={FadeIn.duration(400)} style={styles.topBar}>
+      <View style={styles.topBar}>
         <TouchableOpacity style={styles.notifBtn}>
           <Feather name="bell" size={20} color="#0F172A" />
           <View style={styles.notifDot} />
@@ -48,7 +77,7 @@ export function HomeScreen({ onNegotiate }: Props) {
         <View style={styles.avatar}>
           <Text style={styles.avatarText}>م</Text>
         </View>
-      </Animated.View>
+      </View>
 
       <ScrollView
         style={styles.scroll}
@@ -59,71 +88,58 @@ export function HomeScreen({ onNegotiate }: Props) {
         showsVerticalScrollIndicator={false}
       >
         {/* ── Credit score card ── */}
-        <Animated.View entering={FadeInDown.delay(80).duration(500)}>
-          <LinearGradient
-            colors={['#0F172A', '#1E293B']}
-            start={{ x: 0, y: 0 }}
-            end={{ x: 1, y: 1 }}
-            style={styles.scoreCard}
-          >
-            {/* Decorative circle */}
-            <View style={styles.scoreCircleDeco} />
-
-            <View style={styles.scoreLeft}>
-              <Text style={styles.scoreCardLabel}>التقييم الائتماني</Text>
-              <Text style={styles.scoreNum}>785</Text>
-              <View style={styles.scoreBadge}>
-                <Feather name="trending-up" size={11} color="#34D399" />
-                <Text style={styles.scoreBadgeText}>ممتاز</Text>
-              </View>
+        <LinearGradient
+          colors={['#0F172A', '#1E293B']}
+          start={{ x: 0, y: 0 }}
+          end={{ x: 1, y: 1 }}
+          style={styles.scoreCard}
+        >
+          <View style={styles.scoreCircleDeco} />
+          <View style={styles.scoreLeft}>
+            <Text style={styles.scoreCardLabel}>التقييم الائتماني</Text>
+            <Text style={styles.scoreNum}>785</Text>
+            <View style={styles.scoreBadge}>
+              <Feather name="trending-up" size={11} color="#34D399" />
+              <Text style={styles.scoreBadgeText}>ممتاز</Text>
             </View>
-
-            <View style={styles.scoreRight}>
-              <View style={styles.scoreRightItem}>
-                <Text style={styles.scoreRightLabel}>الحد الأقصى</Text>
-                <Text style={styles.scoreRightVal}>٢٠٠,٠٠٠ ر.س</Text>
-              </View>
-              <View style={styles.scoreRightDivider} />
-              <View style={styles.scoreRightItem}>
-                <Text style={styles.scoreRightLabel}>أفضل APR متاح</Text>
-                <Text style={[styles.scoreRightVal, { color: '#34D399' }]}>٣.١٢٪</Text>
-              </View>
+          </View>
+          <View style={styles.scoreRight}>
+            <View style={styles.scoreRightItem}>
+              <Text style={styles.scoreRightLabel}>الحد الأقصى</Text>
+              <Text style={styles.scoreRightVal}>٢٠٠,٠٠٠ ر.س</Text>
             </View>
-          </LinearGradient>
-        </Animated.View>
+            <View style={styles.scoreRightDivider} />
+            <View style={styles.scoreRightItem}>
+              <Text style={styles.scoreRightLabel}>أفضل APR متاح</Text>
+              <Text style={[styles.scoreRightVal, { color: '#34D399' }]}>٣.١٢٪</Text>
+            </View>
+          </View>
+        </LinearGradient>
 
         {/* ── Negotiate CTA ── */}
-        <Animated.View entering={FadeInDown.delay(180).duration(500)}>
-          <TouchableOpacity onPress={onNegotiate} activeOpacity={0.88} style={styles.negotiateShadow}>
-            <LinearGradient
-              colors={['#34D399', '#10B981', '#059669']}
-              start={{ x: 0, y: 0 }}
-              end={{ x: 1, y: 1 }}
-              style={styles.negotiateCard}
-            >
-              {/* Background arc */}
-              <View style={styles.negotiateArc} />
-
-              <View style={styles.negotiateLeft}>
-                <View style={styles.negotiateIconBox}>
-                  <Feather name="zap" size={22} color="#10B981" />
-                </View>
-              </View>
-
-              <View style={styles.negotiateText}>
-                <Text style={styles.negotiateTitle}>فاوض مع الذكاء الاصطناعي</Text>
-                <Text style={styles.negotiateSub}>
-                  دع البنوك تتنافس على أفضل نسبة فائدة لقرضك — مجاناً
-                </Text>
-              </View>
-
-              <Feather name="chevron-left" size={20} color="rgba(255,255,255,0.7)" />
-            </LinearGradient>
-          </TouchableOpacity>
-        </Animated.View>
+        <TouchableOpacity onPress={onNegotiate} activeOpacity={0.88} style={styles.negotiateShadow}>
+          <LinearGradient
+            colors={['#34D399', '#10B981', '#059669']}
+            start={{ x: 0, y: 0 }}
+            end={{ x: 1, y: 1 }}
+            style={styles.negotiateCard}
+          >
+            <View style={styles.negotiateArc} />
+            <View style={styles.negotiateIconBox}>
+              <Feather name="zap" size={22} color="#10B981" />
+            </View>
+            <View style={styles.negotiateText}>
+              <Text style={styles.negotiateTitle}>فاوض مع الذكاء الاصطناعي</Text>
+              <Text style={styles.negotiateSub}>
+                دع البنوك تتنافس على أفضل نسبة فائدة لقرضك — مجاناً
+              </Text>
+            </View>
+            <Feather name="chevron-left" size={20} color="rgba(255,255,255,0.7)" />
+          </LinearGradient>
+        </TouchableOpacity>
 
         {/* ── Quick actions ── */}
-        <Animated.View entering={FadeInDown.delay(260).duration(500)}>
+        <View>
           <Text style={styles.sectionTitle}>الخدمات</Text>
           <View style={styles.actionsGrid}>
             {QUICK_ACTIONS.map((action) => (
@@ -131,6 +147,7 @@ export function HomeScreen({ onNegotiate }: Props) {
                 key={action.id}
                 activeOpacity={0.75}
                 style={styles.actionItem}
+                onPress={() => handleAction(action.key)}
               >
                 <View style={[styles.actionIcon, { backgroundColor: action.bg }]}>
                   <Feather name={action.icon} size={22} color={action.color} />
@@ -139,59 +156,58 @@ export function HomeScreen({ onNegotiate }: Props) {
               </TouchableOpacity>
             ))}
           </View>
-        </Animated.View>
+        </View>
 
         {/* ── Recent offers ── */}
-        <Animated.View entering={FadeInDown.delay(340).duration(500)}>
+        <View>
           <View style={styles.sectionRow}>
-            <TouchableOpacity>
+            <TouchableOpacity onPress={onOffersHistory}>
               <Text style={styles.sectionLink}>عرض الكل</Text>
             </TouchableOpacity>
             <Text style={styles.sectionTitle}>آخر العروض</Text>
           </View>
 
-          {OFFERS.map((offer, i) => (
-            <View key={i} style={styles.offerRow}>
+          {RECENT_OFFERS.map((offer, i) => (
+            <TouchableOpacity
+              key={i}
+              style={styles.offerRow}
+              activeOpacity={0.78}
+              onPress={() => onOfferDetail(offer)}
+            >
               <View style={styles.offerLeft}>
                 <Text style={[styles.offerApr, offer.status === 'expired' && styles.offerAprExpired]}>
                   {offer.apr}
                 </Text>
                 <View style={[
                   styles.offerStatusChip,
-                  offer.status === 'active'
-                    ? styles.offerStatusActive
-                    : styles.offerStatusExpired,
+                  offer.status === 'active' ? styles.offerStatusActive : styles.offerStatusExpired,
                 ]}>
                   <Text style={[
                     styles.offerStatusText,
-                    offer.status === 'active'
-                      ? styles.offerStatusTextActive
-                      : styles.offerStatusTextExpired,
+                    offer.status === 'active' ? styles.offerStatusTextActive : styles.offerStatusTextExpired,
                   ]}>
                     {offer.status === 'active' ? 'ساري' : 'منتهي'}
                   </Text>
                 </View>
               </View>
-
               <View style={styles.offerMiddle}>
                 <Text style={styles.offerBank}>{offer.bank}</Text>
-                <Text style={styles.offerDate}>يونيو ٢٠٢٦</Text>
+                <Text style={styles.offerDate}>{offer.date}</Text>
               </View>
-
               <View style={[styles.offerAvatar, { backgroundColor: offer.color }]}>
                 <Text style={styles.offerAbbr}>{offer.abbr}</Text>
               </View>
-            </View>
+            </TouchableOpacity>
           ))}
-        </Animated.View>
+        </View>
 
         {/* ── Tip card ── */}
-        <Animated.View entering={FadeInDown.delay(420).duration(500)} style={styles.tipCard}>
+        <View style={styles.tipCard}>
           <Feather name="info" size={16} color="#3B82F6" />
           <Text style={styles.tipText}>
             التقييم الائتماني 785+ يتيح لك الحصول على أفضل عروض السوق. حافظ على دفع الأقساط في موعدها.
           </Text>
-        </Animated.View>
+        </View>
       </ScrollView>
     </View>
   );
@@ -200,7 +216,6 @@ export function HomeScreen({ onNegotiate }: Props) {
 const styles = StyleSheet.create({
   container: { flex: 1, backgroundColor: '#F8FAFC' },
 
-  // Top bar
   topBar: {
     flexDirection: 'row-reverse',
     alignItems: 'center',
@@ -228,7 +243,6 @@ const styles = StyleSheet.create({
   scroll: { flex: 1 },
   scrollContent: { paddingHorizontal: 20, gap: 16 },
 
-  // Score card
   scoreCard: {
     borderRadius: 24, padding: 22,
     flexDirection: 'row-reverse',
@@ -259,7 +273,6 @@ const styles = StyleSheet.create({
   scoreRightVal: { fontFamily: 'IBMPlexSansArabic_700Bold', fontSize: 16, color: '#FFFFFF', textAlign: 'left' },
   scoreRightDivider: { height: 1, backgroundColor: 'rgba(255,255,255,0.08)' },
 
-  // Negotiate CTA
   negotiateShadow: {
     borderRadius: 22,
     shadowColor: '#10B981', shadowOffset: { width: 0, height: 8 },
@@ -275,7 +288,6 @@ const styles = StyleSheet.create({
     position: 'absolute', width: 180, height: 180, borderRadius: 90,
     backgroundColor: 'rgba(255,255,255,0.07)', top: -70, right: -50,
   },
-  negotiateLeft: {},
   negotiateIconBox: {
     width: 48, height: 48, borderRadius: 14,
     backgroundColor: '#fff',
@@ -285,15 +297,9 @@ const styles = StyleSheet.create({
   negotiateTitle: { fontFamily: 'IBMPlexSansArabic_700Bold', fontSize: 16, color: '#fff', textAlign: 'right' },
   negotiateSub: { fontFamily: 'Tajawal_400Regular', fontSize: 12, color: 'rgba(255,255,255,0.8)', textAlign: 'right', lineHeight: 18 },
 
-  // Quick actions
   sectionTitle: { fontFamily: 'IBMPlexSansArabic_700Bold', fontSize: 15, color: '#0F172A', textAlign: 'right', marginBottom: 12 },
-  actionsGrid: {
-    flexDirection: 'row-reverse', flexWrap: 'wrap', gap: 12,
-  },
-  actionItem: {
-    width: (width - 40 - 36) / 4,
-    alignItems: 'center', gap: 8,
-  },
+  actionsGrid: { flexDirection: 'row-reverse', flexWrap: 'wrap', gap: 12 },
+  actionItem: { width: 72, alignItems: 'center', gap: 8 },
   actionIcon: {
     width: 56, height: 56, borderRadius: 16,
     alignItems: 'center', justifyContent: 'center',
@@ -302,7 +308,6 @@ const styles = StyleSheet.create({
   },
   actionLabel: { fontFamily: 'Tajawal_400Regular', fontSize: 11, color: '#475569', textAlign: 'center' },
 
-  // Recent offers
   sectionRow: { flexDirection: 'row-reverse', justifyContent: 'space-between', alignItems: 'center', marginBottom: 12 },
   sectionLink: { fontFamily: 'Tajawal_400Regular', fontSize: 13, color: '#10B981' },
   offerRow: {
@@ -327,7 +332,6 @@ const styles = StyleSheet.create({
   offerStatusTextActive: { color: '#059669' },
   offerStatusTextExpired: { color: '#94A3B8' },
 
-  // Tip
   tipCard: {
     flexDirection: 'row-reverse', alignItems: 'flex-start', gap: 10,
     backgroundColor: '#EFF6FF', borderRadius: 14, padding: 14,

@@ -2,13 +2,13 @@ import React, { useState } from 'react';
 import {
   View, Text, StyleSheet, TouchableOpacity, Platform, ScrollView,
 } from 'react-native';
-import Animated, { FadeIn } from 'react-native-reanimated';
+
 import { LinearGradient } from 'expo-linear-gradient';
 import { useSafeAreaInsets } from 'react-native-safe-area-context';
 import { Feather } from '@expo/vector-icons';
 import * as Haptics from 'expo-haptics';
 
-interface Props { onNext: () => void }
+interface Props { onNext: () => void; onBack?: () => void }
 
 const BANKS = [
   { id: '1', name: 'البنك الأهلي السعودي', abbr: 'SNB', color: '#1A3C6E', accounts: 3, balance: '٢٣٤,٥٠٠ ر.س' },
@@ -16,7 +16,7 @@ const BANKS = [
   { id: '3', name: 'بنك الإنماء', abbr: 'ALI', color: '#005C31', accounts: 1, balance: '٤٨,٨٠٠ ر.س' },
 ];
 
-export function OpenBankingScreen({ onNext }: Props) {
+export function OpenBankingScreen({ onNext, onBack }: Props) {
   const insets = useSafeAreaInsets();
   const [selected, setSelected] = useState<string[]>([]);
 
@@ -28,12 +28,21 @@ export function OpenBankingScreen({ onNext }: Props) {
   };
 
   return (
-    <Animated.View
+    <View
       style={[styles.container, {
         paddingTop: Platform.OS === 'web' ? 67 : insets.top,
         paddingBottom: Platform.OS === 'web' ? 34 : insets.bottom,
       }]}
     >
+      {/* Nav bar */}
+      {onBack && (
+        <View style={styles.navBar}>
+          <TouchableOpacity onPress={onBack} style={styles.backBtn}>
+            <Feather name="chevron-right" size={22} color="#0F172A" />
+          </TouchableOpacity>
+          <View style={{ flex: 1 }} />
+        </View>
+      )}
       <ScrollView
         contentContainerStyle={styles.scroll}
         showsVerticalScrollIndicator={false}
@@ -125,12 +134,21 @@ export function OpenBankingScreen({ onNext }: Props) {
           </LinearGradient>
         </TouchableOpacity>
       </View>
-    </Animated.View>
+    </View>
   );
 }
 
 const styles = StyleSheet.create({
   container: { flex: 1, backgroundColor: '#F8FAFC' },
+  navBar: {
+    flexDirection: 'row-reverse', alignItems: 'center',
+    paddingHorizontal: 20, paddingVertical: 12,
+  },
+  backBtn: {
+    width: 36, height: 36, borderRadius: 10,
+    backgroundColor: '#F1F5F9',
+    alignItems: 'center', justifyContent: 'center',
+  },
   scroll: { padding: 20, paddingBottom: 0 },
   header: { alignItems: 'center', marginBottom: 20, gap: 10 },
   iconCircle: {
