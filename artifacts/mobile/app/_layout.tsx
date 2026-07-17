@@ -35,184 +35,312 @@ function RootLayoutNav() {
   );
 }
 
-/** Phone frame shown only on web — wraps app in an iPhone 14 Pro mockup */
+/** Realistic iPhone 15 Pro frame — web only */
 function PhoneFrame({ children }: { children: React.ReactNode }) {
   if (Platform.OS !== 'web') return <>{children}</>;
 
   return (
-    <View style={pf.bg}>
-      {/* Branding label */}
-      <View style={pf.brand}>
-        <Text style={pf.brandDot}>●</Text>
-        <Text style={pf.brandText}>Qeema · قيمة</Text>
-      </View>
+    <View style={pf.page}>
+      {/* ── Outer phone body ───────────────────────────── */}
+      <View style={pf.body}>
 
-      {/* Phone shell */}
-      <View style={pf.shell}>
-        {/* Left buttons */}
-        <View style={[pf.sideBtn, pf.volUp]} />
-        <View style={[pf.sideBtn, pf.volDown]} />
-        {/* Right button */}
-        <View style={[pf.sideBtn, pf.power]} />
+        {/* ── Left rail buttons ── */}
+        {/* Silent switch */}
+        <View style={[pf.btn, pf.silentSwitch]} />
+        {/* Volume up */}
+        <View style={[pf.btn, pf.volUp]} />
+        {/* Volume down */}
+        <View style={[pf.btn, pf.volDown]} />
+        {/* Right power button */}
+        <View style={[pf.btn, pf.power]} />
 
-        {/* Screen */}
-        <View style={pf.screen}>
-          {/* Status bar row */}
-          <View style={pf.statusBar}>
-            <Text style={pf.statusTime}>9:41</Text>
-            <View style={pf.dynamicIsland} />
-            <View style={pf.statusIcons}>
-              <Text style={pf.statusIcon}>▌▌▌</Text>
-              <Text style={pf.statusIcon}>WiFi</Text>
-              <Text style={pf.statusIcon}>⚡</Text>
+        {/* ── Inner screen area ── */}
+        <View style={pf.screenWrap}>
+
+          {/* Top bezel + camera module */}
+          <View style={pf.topBezel}>
+            <View style={pf.cameraModule}>
+              <View style={pf.cameraLens} />
             </View>
           </View>
 
-          {/* App content */}
-          <View style={pf.appContent}>
-            {children}
+          {/* Screen glass */}
+          <View style={pf.screen}>
+
+            {/* Status bar */}
+            <View style={pf.statusBar}>
+              <Text style={pf.statusTime}>9:41</Text>
+              {/* Dynamic Island */}
+              <View style={pf.dynamicIsland}>
+                <View style={pf.diCamera} />
+              </View>
+              <View style={pf.statusRight}>
+                {/* Signal bars */}
+                <View style={pf.signalWrap}>
+                  {[10, 13, 16, 19].map((h, i) => (
+                    <View key={i} style={[pf.signalBar, { height: h }]} />
+                  ))}
+                </View>
+                <Text style={pf.wifiText}>WiFi</Text>
+                {/* Battery */}
+                <View style={pf.batteryWrap}>
+                  <View style={pf.batteryBody}>
+                    <View style={pf.batteryFill} />
+                  </View>
+                  <View style={pf.batteryTip} />
+                </View>
+              </View>
+            </View>
+
+            {/* App content */}
+            <View style={pf.appContent}>{children}</View>
+
+            {/* Home indicator */}
+            <View style={pf.homeRow}>
+              <View style={pf.homeBar} />
+            </View>
           </View>
 
-          {/* Home indicator */}
-          <View style={pf.homeIndicatorRow}>
-            <View style={pf.homeIndicator} />
-          </View>
+          {/* Bottom bezel */}
+          <View style={pf.bottomBezel} />
         </View>
       </View>
-
-      <Text style={pf.hint}>اسحب للأعلى أو انقر للتفاعل</Text>
     </View>
   );
 }
 
-const PHONE_W = 390;
-const PHONE_H = 844;
-const RADIUS = 52;
+const W  = 375;   // screen width
+const H  = 812;   // screen height
+const BR = 50;    // screen corner radius
+// phone body is slightly larger (bezel around screen)
+const BW = W + 22;
+const BH = H + 28;
+const BBR = 56;
 
 const pf = StyleSheet.create({
-  bg: {
+  page: {
     flex: 1,
-    backgroundColor: '#080C18',
+    backgroundColor: '#1C1C20',
     alignItems: 'center',
     justifyContent: 'center',
-    // subtle radial feel via extra padding
-    paddingVertical: 32,
   },
-  brand: {
-    flexDirection: 'row',
-    alignItems: 'center',
-    marginBottom: 20,
-    gap: 6,
-  },
-  brandDot: {
-    color: '#10B981',
-    fontSize: 10,
-  },
-  brandText: {
-    color: '#6B7280',
-    fontSize: 13,
-    letterSpacing: 1.5,
-    fontWeight: '500',
-  },
-  shell: {
-    width: PHONE_W,
-    height: PHONE_H,
-    borderRadius: RADIUS,
-    backgroundColor: '#1A1A1C',
-    // outer border
-    borderWidth: 1,
-    borderColor: '#3A3A3C',
-    // glow shadow
-    shadowColor: '#10B981',
-    shadowOffset: { width: 0, height: 0 },
-    shadowOpacity: 0.18,
-    shadowRadius: 40,
-    elevation: 30,
+
+  /* ── Phone outer body ── */
+  body: {
+    width: BW,
+    height: BH,
+    borderRadius: BBR,
+    backgroundColor: '#1E1E22',
+    // metallic edge: outer ring is a tiny bit lighter
+    borderWidth: 1.5,
+    borderColor: '#3C3C42',
+    // realistic drop shadow
+    shadowColor: '#000',
+    shadowOffset: { width: 0, height: 24 },
+    shadowOpacity: 0.75,
+    shadowRadius: 48,
     overflow: 'visible',
     position: 'relative',
   },
-  // Side hardware buttons
-  sideBtn: {
+
+  /* ── Side hardware buttons ── */
+  btn: {
     position: 'absolute',
-    backgroundColor: '#2C2C2E',
     borderRadius: 3,
+    // inset shadow to look raised
+    shadowColor: '#000',
+    shadowOffset: { width: 0, height: 1 },
+    shadowOpacity: 0.6,
+    shadowRadius: 2,
+  },
+  silentSwitch: {
+    left: -4,
+    top: 110,
+    width: 4,
+    height: 24,
+    backgroundColor: '#2A2A2E',
   },
   volUp: {
     left: -4,
-    top: 120,
+    top: 150,
     width: 4,
-    height: 36,
+    height: 52,
+    backgroundColor: '#2A2A2E',
   },
   volDown: {
     left: -4,
-    top: 168,
+    top: 214,
     width: 4,
-    height: 36,
+    height: 52,
+    backgroundColor: '#2A2A2E',
   },
   power: {
     right: -4,
-    top: 140,
+    top: 160,
     width: 4,
-    height: 64,
+    height: 80,
+    backgroundColor: '#2A2A2E',
   },
+
+  /* ── Screen wrapper (adds top + bottom bezel) ── */
+  screenWrap: {
+    position: 'absolute',
+    top: 10,
+    left: 10,
+    right: 10,
+    bottom: 10,
+    borderRadius: BBR - 6,
+    overflow: 'hidden',
+    backgroundColor: '#000',
+  },
+
+  /* Top bezel with camera */
+  topBezel: {
+    height: 14,
+    backgroundColor: '#1E1E22',
+    alignItems: 'center',
+    justifyContent: 'flex-end',
+  },
+  cameraModule: {
+    width: 126,
+    height: 34,
+    borderRadius: 20,
+    backgroundColor: '#0A0A0C',
+    borderWidth: 1,
+    borderColor: '#2A2A2F',
+    alignItems: 'center',
+    justifyContent: 'center',
+    flexDirection: 'row',
+    gap: 6,
+    // sits straddling the top bezel and screen
+    marginBottom: -17,
+    zIndex: 10,
+    // shadow for the raised look
+    shadowColor: '#000',
+    shadowOffset: { width: 0, height: 2 },
+    shadowOpacity: 0.8,
+    shadowRadius: 4,
+  },
+  cameraLens: {
+    width: 12,
+    height: 12,
+    borderRadius: 6,
+    backgroundColor: '#1A2535',
+    borderWidth: 1.5,
+    borderColor: '#243040',
+  },
+
+  /* Bottom bezel */
+  bottomBezel: {
+    height: 10,
+    backgroundColor: '#1E1E22',
+  },
+
+  /* Glass screen */
   screen: {
     flex: 1,
-    borderRadius: RADIUS - 1,
-    overflow: 'hidden',
     backgroundColor: '#F8FAFC',
+    overflow: 'hidden',
   },
+
+  /* ── Status bar ── */
   statusBar: {
-    height: 50,
+    height: 52,
     flexDirection: 'row',
     alignItems: 'center',
     justifyContent: 'space-between',
-    paddingHorizontal: 24,
+    paddingHorizontal: 22,
     backgroundColor: '#F8FAFC',
+    paddingTop: 14,  // push below camera module
   },
   statusTime: {
     fontSize: 15,
-    fontWeight: '600',
+    fontWeight: '700',
     color: '#0F172A',
-    width: 48,
+    width: 44,
+    letterSpacing: -0.3,
   },
   dynamicIsland: {
-    width: 120,
-    height: 34,
+    width: 118,
+    height: 33,
     borderRadius: 20,
-    backgroundColor: '#0F172A',
-  },
-  statusIcons: {
+    backgroundColor: '#0A0A0C',
+    alignItems: 'center',
+    justifyContent: 'center',
     flexDirection: 'row',
-    gap: 4,
-    width: 48,
+    gap: 8,
+  },
+  diCamera: {
+    width: 11,
+    height: 11,
+    borderRadius: 6,
+    backgroundColor: '#1A2535',
+    borderWidth: 1,
+    borderColor: '#243040',
+  },
+  statusRight: {
+    flexDirection: 'row',
+    alignItems: 'center',
+    gap: 5,
+    width: 44,
     justifyContent: 'flex-end',
   },
-  statusIcon: {
-    fontSize: 9,
-    color: '#0F172A',
+  signalWrap: {
+    flexDirection: 'row',
+    alignItems: 'flex-end',
+    gap: 1.5,
+    height: 12,
+  },
+  signalBar: {
+    width: 3,
+    borderRadius: 1,
+    backgroundColor: '#0F172A',
+  },
+  wifiText: {
+    fontSize: 10,
     fontWeight: '700',
+    color: '#0F172A',
   },
-  appContent: {
+  batteryWrap: {
+    flexDirection: 'row',
+    alignItems: 'center',
+    gap: 1,
+  },
+  batteryBody: {
+    width: 20,
+    height: 10,
+    borderRadius: 2.5,
+    borderWidth: 1,
+    borderColor: '#0F172A',
+    padding: 1.5,
+    justifyContent: 'center',
+  },
+  batteryFill: {
     flex: 1,
+    backgroundColor: '#10B981',
+    borderRadius: 1,
   },
-  homeIndicatorRow: {
-    height: 34,
+  batteryTip: {
+    width: 2,
+    height: 5,
+    backgroundColor: '#0F172A',
+    borderRadius: 1,
+  },
+
+  appContent: { flex: 1 },
+
+  homeRow: {
+    height: 30,
     alignItems: 'center',
     justifyContent: 'center',
     backgroundColor: '#F8FAFC',
   },
-  homeIndicator: {
-    width: 130,
+  homeBar: {
+    width: 134,
     height: 5,
     borderRadius: 3,
     backgroundColor: '#0F172A',
-    opacity: 0.2,
-  },
-  hint: {
-    marginTop: 20,
-    color: '#374151',
-    fontSize: 12,
-    letterSpacing: 0.5,
+    opacity: 0.18,
   },
 });
 
