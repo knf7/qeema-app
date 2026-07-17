@@ -3,8 +3,6 @@ import { StyleSheet } from 'react-native';
 import Animated, {
   FadeIn,
   FadeOut,
-  SlideInRight,
-  SlideOutLeft,
 } from 'react-native-reanimated';
 import { SplashScreen } from '@/components/screens/SplashScreen';
 import { OnboardingScreen } from '@/components/screens/OnboardingScreen';
@@ -25,14 +23,9 @@ type Screen =
   | 'preoffer'
   | 'auction';
 
-// Splash gets a slow fade (first boot). All others slide in from the right.
-const entering = (s: Screen) =>
-  s === 'splash'
-    ? FadeIn.duration(700)
-    : SlideInRight.springify().damping(24).stiffness(180);
-
-// Old screen: quick fade out (feels like it's being pushed away)
-const exiting = FadeOut.duration(180);
+// Clean cross-fade — no movement, no spring
+const entering = FadeIn.duration(280);
+const exiting  = FadeOut.duration(180);
 
 export default function QeemaApp() {
   const [screen, setScreen] = useState<Screen>('splash');
@@ -42,7 +35,7 @@ export default function QeemaApp() {
       {screen === 'splash' && (
         <Animated.View
           key="splash"
-          entering={entering('splash')}
+          entering={entering}
           exiting={exiting}
           style={StyleSheet.absoluteFill}
         >
@@ -53,7 +46,7 @@ export default function QeemaApp() {
       {screen === 'onboarding' && (
         <Animated.View
           key="onboarding"
-          entering={entering('onboarding')}
+          entering={entering}
           exiting={exiting}
           style={StyleSheet.absoluteFill}
         >
@@ -64,7 +57,7 @@ export default function QeemaApp() {
       {screen === 'login' && (
         <Animated.View
           key="login"
-          entering={entering('login')}
+          entering={entering}
           exiting={exiting}
           style={StyleSheet.absoluteFill}
         >
@@ -75,7 +68,7 @@ export default function QeemaApp() {
       {screen === 'home' && (
         <Animated.View
           key="home"
-          entering={entering('home')}
+          entering={entering}
           exiting={exiting}
           style={StyleSheet.absoluteFill}
         >
@@ -86,7 +79,7 @@ export default function QeemaApp() {
       {screen === 'openbanking' && (
         <Animated.View
           key="openbanking"
-          entering={entering('openbanking')}
+          entering={entering}
           exiting={exiting}
           style={StyleSheet.absoluteFill}
         >
@@ -97,7 +90,7 @@ export default function QeemaApp() {
       {screen === 'analysis' && (
         <Animated.View
           key="analysis"
-          entering={entering('analysis')}
+          entering={entering}
           exiting={exiting}
           style={StyleSheet.absoluteFill}
         >
@@ -108,7 +101,7 @@ export default function QeemaApp() {
       {screen === 'preoffer' && (
         <Animated.View
           key="preoffer"
-          entering={entering('preoffer')}
+          entering={entering}
           exiting={exiting}
           style={StyleSheet.absoluteFill}
         >
@@ -119,7 +112,7 @@ export default function QeemaApp() {
       {screen === 'auction' && (
         <Animated.View
           key="auction"
-          entering={entering('auction')}
+          entering={entering}
           exiting={exiting}
           style={StyleSheet.absoluteFill}
         >
