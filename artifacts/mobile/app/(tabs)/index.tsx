@@ -1,9 +1,5 @@
 import React, { useState } from 'react';
-import { StyleSheet } from 'react-native';
-import Animated, {
-  FadeIn,
-  FadeOut,
-} from 'react-native-reanimated';
+import { View, StyleSheet } from 'react-native';
 import { SplashScreen } from '@/components/screens/SplashScreen';
 import { OnboardingScreen } from '@/components/screens/OnboardingScreen';
 import { LoginScreen } from '@/components/screens/LoginScreen';
@@ -23,103 +19,36 @@ type Screen =
   | 'preoffer'
   | 'auction';
 
-// Clean cross-fade — no movement, no spring
-const entering = FadeIn.duration(280);
-const exiting  = FadeOut.duration(180);
-
 export default function QeemaApp() {
   const [screen, setScreen] = useState<Screen>('splash');
 
   return (
-    <Animated.View style={styles.root}>
+    <View style={styles.root}>
       {screen === 'splash' && (
-        <Animated.View
-          key="splash"
-          entering={entering}
-          exiting={exiting}
-          style={StyleSheet.absoluteFill}
-        >
-          <SplashScreen onNext={() => setScreen('onboarding')} />
-        </Animated.View>
+        <SplashScreen onNext={() => setScreen('onboarding')} />
       )}
-
       {screen === 'onboarding' && (
-        <Animated.View
-          key="onboarding"
-          entering={entering}
-          exiting={exiting}
-          style={StyleSheet.absoluteFill}
-        >
-          <OnboardingScreen onNext={() => setScreen('login')} />
-        </Animated.View>
+        <OnboardingScreen onNext={() => setScreen('login')} />
       )}
-
       {screen === 'login' && (
-        <Animated.View
-          key="login"
-          entering={entering}
-          exiting={exiting}
-          style={StyleSheet.absoluteFill}
-        >
-          <LoginScreen onNext={() => setScreen('home')} />
-        </Animated.View>
+        <LoginScreen onNext={() => setScreen('home')} />
       )}
-
       {screen === 'home' && (
-        <Animated.View
-          key="home"
-          entering={entering}
-          exiting={exiting}
-          style={StyleSheet.absoluteFill}
-        >
-          <HomeScreen onNegotiate={() => setScreen('openbanking')} />
-        </Animated.View>
+        <HomeScreen onNegotiate={() => setScreen('openbanking')} />
       )}
-
       {screen === 'openbanking' && (
-        <Animated.View
-          key="openbanking"
-          entering={entering}
-          exiting={exiting}
-          style={StyleSheet.absoluteFill}
-        >
-          <OpenBankingScreen onNext={() => setScreen('analysis')} />
-        </Animated.View>
+        <OpenBankingScreen onNext={() => setScreen('analysis')} />
       )}
-
       {screen === 'analysis' && (
-        <Animated.View
-          key="analysis"
-          entering={entering}
-          exiting={exiting}
-          style={StyleSheet.absoluteFill}
-        >
-          <FinancialAnalysisScreen onNext={() => setScreen('preoffer')} />
-        </Animated.View>
+        <FinancialAnalysisScreen onNext={() => setScreen('preoffer')} />
       )}
-
       {screen === 'preoffer' && (
-        <Animated.View
-          key="preoffer"
-          entering={entering}
-          exiting={exiting}
-          style={StyleSheet.absoluteFill}
-        >
-          <PreOfferScreen onNext={() => setScreen('auction')} />
-        </Animated.View>
+        <PreOfferScreen onNext={() => setScreen('auction')} />
       )}
-
       {screen === 'auction' && (
-        <Animated.View
-          key="auction"
-          entering={entering}
-          exiting={exiting}
-          style={StyleSheet.absoluteFill}
-        >
-          <AuctionScreen onNext={() => setScreen('home')} />
-        </Animated.View>
+        <AuctionScreen onNext={() => setScreen('home')} />
       )}
-    </Animated.View>
+    </View>
   );
 }
 

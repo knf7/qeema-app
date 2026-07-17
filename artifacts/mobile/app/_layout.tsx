@@ -1,5 +1,5 @@
 import React, { useEffect } from 'react';
-import { I18nManager } from 'react-native';
+import { I18nManager, Platform } from 'react-native';
 import { QueryClient, QueryClientProvider } from '@tanstack/react-query';
 import { GestureHandlerRootView } from 'react-native-gesture-handler';
 import { KeyboardProvider } from 'react-native-keyboard-controller';
@@ -39,6 +39,43 @@ export default function RootLayout() {
 
   const fontsLoaded = ibmLoaded && tajawalLoaded;
   const fontError = ibmError || tajawalError;
+
+  // Hide "Made with Replit" badge on web using MutationObserver
+  useEffect(() => {
+    if (Platform.OS !== 'web') return;
+
+    const hide = (el: Element) => {
+      (el as HTMLElement).style.setProperty('display', 'none', 'important');
+    };
+
+    const check = (node: Node) => {
+      if (!(node instanceof HTMLElement)) return;
+      // Badge is typically an iframe or div at bottom-right injected by Replit
+      const text = node.textContent ?? '';
+      const src  = (node as HTMLIFrameElement).src ?? '';
+      if (
+        text.toLowerCase().includes('replit') ||
+        src.includes('replit') ||
+        node.tagName === 'IFRAME'
+      ) {
+        const style = window.getComputedStyle(node);
+        if (style.position === 'fixed' || style.position === 'absolute') {
+          hide(node);
+        }
+      }
+      // Also hide any child iframes
+      node.querySelectorAll?.('iframe').forEach(hide);
+    };
+
+    // Check existing DOM
+    document.querySelectorAll('iframe, [class*="badge"], [id*="badge"]').forEach(hide);
+
+    const observer = new MutationObserver((mutations) => {
+      mutations.forEach((m) => m.addedNodes.forEach(check));
+    });
+    observer.observe(document.body, { childList: true, subtree: true });
+    return () => observer.disconnect();
+  }, []);
 
   useEffect(() => {
     if (fontsLoaded || fontError) {

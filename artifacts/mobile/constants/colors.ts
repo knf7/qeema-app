@@ -40,6 +40,10 @@ const colors = {
 
     // Tint (for icon tabs etc)
     tint: '#10B981',
+
+    // Aliases used by ErrorFallback / not-found
+    foreground: '#0F172A',
+    mutedForeground: '#94A3B8',
   },
   radius: 20,
 };
